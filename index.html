@@ -106,6 +106,9 @@ h1,h2{margin:0;font-size:min(46px,12cqh);line-height:1.02}h2{font-size:min(34px,
 </style>
 <div id="stage">
 <canvas id="c" aria-label="Island"></canvas>
+<script>{ // size the stage before the 3D library arrives, so the menu shows at once
+const g=document.getElementById('stage').style,W=innerWidth,H=innerHeight,t=matchMedia('(pointer:coarse)').matches&&H>W*1.05,h=H>W*.8?Math.round(W*.6):H;
+g.width=(t?H:W)+'px';g.height=(t?W:h)+'px';g.transform=t?`translate(${W}px,0) rotate(90deg)`:`translate(0,${Math.round((H-h)/2)}px)`}</script>
 <div id="top" hidden>
   <button id="mapb" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6.500 9.500V20h11V9.500"/></svg></button>
   <button id="re" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 4v5h5"/></svg></button>
@@ -254,6 +257,7 @@ try{const w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript
 <script type="module">
 const $=i=>document.getElementById(i),{save}=UI;
 let THREE,R;
+if(!document.createElement('canvas').getContext('webgl2')){$('play').hidden=true;$('err').hidden=false;$('err').textContent='3D graphics are turned off in this browser, so the worlds cannot open. Try Chrome or Safari on a phone. Power Arena still works.';throw new Error('no webgl2')}
 try{[THREE,{default:R}]=await Promise.all([import('three'),import('rapier')]);await R.init()}catch(e){$('play').hidden=true;$('err').hidden=false;$('err').textContent=UI.T.err;throw e}
 const platform={gameStart(){},gameStop(){},interstitial(done){done()}};
 const V=THREE.Vector3,Q=THREE.Quaternion,TAU=Math.PI*2,mobile=matchMedia('(pointer:coarse)').matches;
