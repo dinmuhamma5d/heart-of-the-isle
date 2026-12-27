@@ -1,7 +1,7 @@
 # Heart of the Isle
 
-
 **Play: https://heart-of-the-isle-l1rf.onrender.com**
+
 A free 3D browser game about power scaling. Ten paths of power, eleven worlds from a 100 metre isle to fiction itself, and every blow keeps its real size on every scale.
 
 - **Worlds**: destroy them one by one. Each world accepts only techniques of a fitting size.
