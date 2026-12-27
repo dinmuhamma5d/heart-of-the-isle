@@ -1,0 +1,12 @@
+# Heart of the Isle
+
+A free 3D browser game about power scaling. Ten paths of power, eleven worlds from a 100 metre isle to fiction itself, and every blow keeps its real size on every scale.
+
+- **Worlds**: destroy them one by one. Each world accepts only techniques of a fitting size.
+- **Power paths**: ten original systems with levels, trials and hidden levels.
+- **Power Arena**: compare characters stat by stat, with sources, and see both blows on a 3D world.
+- **Sandbox**: try documented abilities at a chosen point of a world.
+
+No build step: open `index.html` through any web server, for example `python3 -m http.server`.
+
+Three.js and Rapier load from cdn.jsdelivr.net. Ratings in the arena come from community wikis and are linked there. This is a fan project. Characters and titles belong to their owners.
