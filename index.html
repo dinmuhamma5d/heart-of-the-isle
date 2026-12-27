@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-K9L9ctD4TdDzkPT1BKTl6qeTv+dkelI20uvPXKS3xJs=' 'sha256-M5GafPWlslbjh0SeHdABtUw5yNyfWHMWZOZK287fyiA=' 'sha256-QPIUM4RJ3MQlMwzeCYdUHU/uO6wAd+Or4Vj7rfOurUU=' 'sha256-7Lf6CARvj1fiCU4js0GN1pOZl8U9IScmykoDKGMpVEE=' 'sha256-L+XftxCBdHulB/Re7wQ2KXI8CLATN7akyxX30b0UFfw=' 'sha256-IjbyqsKcq3Hxwj50hwSdPcg+27MUghIAvvMQEPimUww=' 'sha256-He6wiEC9u1csHkaV8WiTw9uPMuHMEluPBCvy0i6sKa4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src data: blob:; connect-src 'self'; worker-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Heart of the Isle</title>
 <meta name="claude:search" content="A landscape 3D browser game about power scaling. The player climbs ten original paths of power, from the untrained body to editing the story itself, and tests them on eleven detailed worlds: isle, town, city, continent, planet, star system, galaxy, universe, multiverse, higher dimensions and fiction. Every blow keeps its true radius on every scale. A Power Arena section compares fictional characters stat by stat with sources, simulates battles, shows both blows on the 3D worlds at true scale and saves a result picture. A Fiction Sandbox lets you use documented abilities at a chosen point of a 3D world. Also has a stone titan boss, trials, trophies and a daily challenge.">
 <meta name="description" content="A free 3D browser game about power scaling: ten paths of power, eleven worlds from a small isle to fiction itself, and an arena that compares characters at true scale.">
 <meta property="og:type" content="website"><meta property="og:title" content="Heart of the Isle"><meta property="og:description" content="A free 3D browser game about power scaling: ten paths of power, eleven worlds from a small isle to fiction itself, and an arena that compares characters at true scale."><meta property="og:url" content="https://heart-of-the-isle-l1rf.onrender.com/"><meta property="og:image" content="https://heart-of-the-isle-l1rf.onrender.com/cover.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Saira:wght@400;600&family=Saira+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="vendor/fonts.css">
 <link rel="stylesheet" href="arena/arena.css">
 <link rel="stylesheet" href="sandbox/sandbox.css">
 <style>
@@ -253,7 +255,7 @@ self.SYN={DEF,synth,SR,RAW:{},ORDER:[...ORDER,...Object.keys(DEF).filter(n=>!ORD
 let sl=0;const slow=()=>{if(sl)return;sl=1;const q=S.ORDER.filter(n=>!S.RAW[n]),f=()=>{const n=q.shift();if(!n)return;S.RAW[n]=S.synth(n);setTimeout(f,30)};f()};
 try{const w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));w.onmessage=e=>{if(e.data)S.RAW[e.data[0]]=e.data[1];else{S.done=1;w.terminate()}};w.onerror=slow;setTimeout(()=>{if(!Object.keys(S.RAW).length)slow()},2500)}catch(e){slow()}}
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","rapier":"https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.12.0/rapier.es.js"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","rapier":"./vendor/rapier.es.js"}}</script>
 <script type="module">
 const $=i=>document.getElementById(i),{save}=UI;
 let THREE,R;

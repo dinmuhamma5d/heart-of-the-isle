@@ -11,4 +11,4 @@ A free 3D browser game about power scaling. Ten paths of power, eleven worlds fr
 
 No build step: open `index.html` through any web server, for example `python3 -m http.server`.
 
-Three.js and Rapier load from cdn.jsdelivr.net. Ratings in the arena come from community wikis and are linked there. This is a fan project. Characters and titles belong to their owners.
+Three.js, Rapier and the fonts are in `vendor`, with their licences, so the page loads nothing from other sites. After any change of `index.html` run `python3 tools/secure.py`, or the browser will block the changed script. Ratings in the arena come from community wikis and are linked there. This is a fan project. Characters and titles belong to their owners.
